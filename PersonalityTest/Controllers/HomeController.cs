@@ -53,7 +53,31 @@ namespace PersonalityTest.Controllers
                     Traits         = "Resilient | Calm | Focused | Dependable",
                     ColorCode      = "#6d6875"
                 }
-            }
+                },
+            
+
+                {
+    "desert", new PersonalityResult
+    {
+        SelectedImage  = "desert",
+        PersonalityType = "The Survivor",
+        Description    = "You are fiercely independent, resourceful, and thrive under pressure. "
+                       + "You find strength in solitude and adapt to any challenge life throws at you.",
+        Traits         = "Independent | Resourceful | Tough | Adaptable",
+        ColorCode      = "#e9c46a"
+    }
+},
+{
+    "galaxy", new PersonalityResult
+    {
+        SelectedImage  = "galaxy",
+        PersonalityType = "The Visionary",
+        Description    = "You are a big-picture thinker who sees beyond the ordinary. "
+                       + "You are fascinated by the unknown and driven by limitless imagination.",
+        Traits         = "Visionary | Imaginative | Bold | Philosophical",
+        ColorCode      = "#9b5de5"
+    }
+}
         };
 
         // GET: Home/Index

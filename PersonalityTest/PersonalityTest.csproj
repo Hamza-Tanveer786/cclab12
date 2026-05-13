@@ -109,7 +109,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\city.jpg" />
+    <Content Include="Content\desert.jpg" />
     <Content Include="Content\forest.jpg" />
+    <Content Include="Content\galaxy.jpeg" />
     <Content Include="Content\mountain.jpg" />
     <Content Include="Content\Ocean.jpg" />
     <Content Include="Content\Site.css" />
