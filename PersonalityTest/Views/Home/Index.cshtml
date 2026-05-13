@@ -1,0 +1,185 @@
+@{
+    ViewBag.Title = "Personality Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #a29bfe, #fd79a8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: rgba(255,255,255,0.65);
+            font-size: 1.1rem;
+        }
+
+    .instruction {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.8);
+    }
+
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .image-option {
+        position: relative;
+        cursor: pointer;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 3px solid transparent;
+        transition: all 0.3s ease;
+        background: rgba(255,255,255,0.05);
+    }
+
+        .image-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .image-option input[type="radio"] {
+            display: none;
+        }
+
+            .image-option input[type="radio"]:checked + label {
+                border-color: #a29bfe;
+                box-shadow: 0 0 0 3px #a29bfe;
+            }
+
+        .image-option label {
+            display: block;
+            cursor: pointer;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+            .image-option label:hover {
+                border-color: rgba(162,155,254,0.5);
+            }
+
+    .img-placeholder {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .img-forest {
+        background: linear-gradient(135deg, #2d6a4f, #74c69d);
+    }
+
+    .img-ocean {
+        background: linear-gradient(135deg, #1a6e8e, #48cae4);
+    }
+
+    .img-city {
+        background: linear-gradient(135deg, #e76f51, #f4a261);
+    }
+
+    .img-mountains {
+        background: linear-gradient(135deg, #6d6875, #b5838d);
+    }
+
+    .img-label {
+        padding: 12px;
+        text-align: center;
+        font-size: 1rem;
+        font-weight: 600;
+        color: rgba(255,255,255,0.9);
+        background: rgba(255,255,255,0.05);
+    }
+
+    .error-msg {
+        color: #ff6b6b;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .submit-btn {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #a29bfe, #fd79a8);
+        border: none;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        letter-spacing: 1px;
+    }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+</style>
+
+<div class="page-header">
+    <h1>What Does the First Image You See Reveal About You?</h1>
+    <p>Choose the image that catches your eye first — no overthinking!</p>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <p class="error-msg">⚠ @ViewBag.Error</p>
+}
+
+@using (Html.BeginForm("GetResult", "Home", FormMethod.Post))
+{
+    <p class="instruction">👇 Click the image that you noticed first — no overthinking!</p>
+
+    <div class="image-grid">
+        <div class="image-option">
+            <input type="radio" name="selectedImage" id="forest" value="forest" />
+            <label for="forest">
+                <img src="~/Content/forest.jpg" style="width:100%; height:200px; object-fit:cover; border-radius:12px 12px 0 0;" />
+                <div class="img-label">A Lush Forest</div>
+            </label>
+        </div>
+        <div class="image-option">
+            <input type="radio" name="selectedImage" id="ocean" value="ocean" />
+            <label for="ocean">
+                <img src="~/Content/Ocean.jpg" style="width:100%; height:200px; object-fit:cover; border-radius:12px 12px 0 0;" />
+                <div class="img-label">The Open Ocean</div>
+            </label>
+        </div>
+        <div class="image-option">
+            <input type="radio" name="selectedImage" id="city" value="city" />
+            <label for="city">
+                <img src="~/Content/city.jpg" style="width:100%; height:200px; object-fit:cover; border-radius:12px 12px 0 0;" />
+                <div class="img-label">A Busy City</div>
+            </label>
+        </div>
+        <div class="image-option">
+            <input type="radio" name="selectedImage" id="mountains" value="mountains" />
+            <label for="mountains">
+                <img src="~/Content/mountain.jpg" style="width:100%; height:200px; object-fit:cover; border-radius:12px 12px 0 0;" />
+                <div class="img-label">Majestic Mountains</div>
+            </label>
+        </div>
+    </div>
+
+    <button type="submit" class="submit-btn">✨ Reveal My Personality</button>
+}

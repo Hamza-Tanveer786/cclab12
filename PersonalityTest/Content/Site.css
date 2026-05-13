@@ -1,0 +1,4 @@
+/* Site-wide base styles — detail handled inline per view */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+a { color: #a29bfe; }
+a:hover { color: #fd79a8; }
