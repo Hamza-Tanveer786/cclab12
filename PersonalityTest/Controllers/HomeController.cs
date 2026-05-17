@@ -6,87 +6,76 @@ namespace PersonalityTest.Controllers
 {
     public class HomeController : Controller
     {
-        // Maps each image choice to a personality profile
         private static readonly Dictionary<string, PersonalityResult> PersonalityMap =
             new Dictionary<string, PersonalityResult>
         {
             {
-                "forest", new PersonalityResult
-                {
-                    SelectedImage  = "forest",
-                    PersonalityType = "The Explorer",
-                    Description    = "You are naturally curious, adventurous, and love discovering new things. "
-                                   + "You thrive in open environments and are always seeking growth.",
-                    Traits         = "Curious | Adventurous | Open-minded | Independent",
-                    ColorCode      = "#2d6a4f"
-                }
-            },
-            {
-                "ocean", new PersonalityResult
-                {
-                    SelectedImage  = "ocean",
-                    PersonalityType = "The Dreamer",
-                    Description    = "You are imaginative, calm, and deeply intuitive. "
-                                   + "You often see beyond the surface and feel emotions deeply.",
-                    Traits         = "Creative | Empathetic | Intuitive | Reflective",
-                    ColorCode      = "#1a6e8e"
-                }
-            },
-            {
-                "city", new PersonalityResult
-                {
-                    SelectedImage  = "city",
-                    PersonalityType = "The Achiever",
-                    Description    = "You are driven, ambitious, and thrive in fast-paced environments. "
-                                   + "You are goal-oriented and excel at turning ideas into reality.",
-                    Traits         = "Ambitious | Strategic | Energetic | Leader",
-                    ColorCode      = "#e76f51"
-                }
-            },
-            {
-                "mountains", new PersonalityResult
-                {
-                    SelectedImage  = "mountains",
-                    PersonalityType = "The Stoic",
-                    Description    = "You are resilient, grounded, and patient. "
-                                   + "You face challenges with quiet strength and deep determination.",
-                    Traits         = "Resilient | Calm | Focused | Dependable",
-                    ColorCode      = "#6d6875"
-                }
-                },
-            
-
-                {
-    "desert", new PersonalityResult
+    "lion", new PersonalityResult
     {
-        SelectedImage  = "desert",
-        PersonalityType = "The Survivor",
-        Description    = "You are fiercely independent, resourceful, and thrive under pressure. "
-                       + "You find strength in solitude and adapt to any challenge life throws at you.",
-        Traits         = "Independent | Resourceful | Tough | Adaptable",
-        ColorCode      = "#e9c46a"
+        SelectedImage = "lion",
+        PersonalityType = "The Leader",
+        Description = "You are confident, courageous, and natural-born leader. You protect those you love and face challenges head-on.",
+        Traits = "Brave|Confident|Loyal|Strong",
+        ColorCode = "#d4a373"
     }
 },
 {
-    "galaxy", new PersonalityResult
+    "jaguar", new PersonalityResult
     {
-        SelectedImage  = "galaxy",
-        PersonalityType = "The Visionary",
-        Description    = "You are a big-picture thinker who sees beyond the ordinary. "
-                       + "You are fascinated by the unknown and driven by limitless imagination.",
-        Traits         = "Visionary | Imaginative | Bold | Philosophical",
-        ColorCode      = "#9b5de5"
+        SelectedImage = "jaguar",
+        PersonalityType = "The Guardian",
+        Description = "You are mysterious, powerful, and fiercely protective. You move with purpose and strike with precision.",
+        Traits = "Powerful|Mysterious|Protective|Strategic",
+        ColorCode = "#e9c46a"
+    }
+},
+{
+    "elephant", new PersonalityResult
+    {
+        SelectedImage = "elephant",
+        PersonalityType = "The Sage",
+        Description = "You are wise, patient, and deeply connected to family and community. You never forget what truly matters.",
+        Traits = "Wise|Patient|Loyal|Nurturing",
+        ColorCode = "#6c757d"
+    }
+},
+{
+    "panther", new PersonalityResult
+    {
+        SelectedImage = "panther",
+        PersonalityType = "The Shadow",
+        Description = "You are graceful, elusive, and comfortable in the darkness. You see what others miss.",
+        Traits = "Graceful|Mysterious|Independent|Calm",
+        ColorCode = "#212529"
+    }
+},
+{
+    "leopard", new PersonalityResult
+    {
+        SelectedImage = "leopard",
+        PersonalityType = "The Adaptor",
+        Description = "You are versatile, resourceful, and thrive in any environment. You know when to blend in and when to stand out.",
+        Traits = "Adaptable|Resourceful|Agile|Clever",
+        ColorCode = "#e76f51"
+    }
+},
+{
+    "cheetah", new PersonalityResult
+    {
+        SelectedImage = "cheetah",
+        PersonalityType = "The Sprinter",
+        Description = "You are fast-paced, ambitious, and chase your goals with unmatched intensity. You live life in the fast lane.",
+        Traits = "Fast|Ambitious|Focused|Energetic",
+        ColorCode = "#e9c46a"
     }
 }
         };
 
-        // GET: Home/Index
         public ActionResult Index()
         {
             return View();
         }
 
-        // POST: Home/GetResult
         [HttpPost]
         public ActionResult GetResult(string selectedImage)
         {

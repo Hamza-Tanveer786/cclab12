@@ -108,12 +108,12 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Content\city.jpg" />
-    <Content Include="Content\desert.jpg" />
-    <Content Include="Content\forest.jpg" />
-    <Content Include="Content\galaxy.jpeg" />
-    <Content Include="Content\mountain.jpg" />
-    <Content Include="Content\Ocean.jpg" />
+    <Content Include="Content\cheetah.jpg" />
+    <Content Include="Content\elephant.jpg" />
+    <Content Include="Content\jaguar.jpg" />
+    <Content Include="Content\leopard.jpg" />
+    <Content Include="Content\lion.jpg" />
+    <Content Include="Content\panther.jpg" />
     <Content Include="Content\Site.css" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
